@@ -15,6 +15,12 @@ export type Invoice = {
 };
 export type RecordRow = Record<string, string | number>;
 export type Workspace = {
+  analytics: {
+    states: Record<string, number>;
+    posted_by_currency: Record<string, number>;
+    exceptions: Record<string, number>;
+    retried_jobs: number;
+  };
   user: { email: string; role: string };
   invoices: Invoice[];
   totals: { state: string; count: number }[];
