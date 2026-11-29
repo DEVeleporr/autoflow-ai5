@@ -1,0 +1,23 @@
+From: billing@example.invalid
+To: invoices@example.invalid
+Subject: Invoice NS-1041
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============2821760245660118336=="
+
+--===============2821760245660118336==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Attached is the invoice.
+
+--===============2821760245660118336==
+Content-Type: text/plain
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="northstar.txt"
+MIME-Version: 1.0
+
+Tk9SVEhTVEFSIFNVUFBMWSAgLyAgQ09NTUVSQ0lBTCBJTlZPSUNFCkludm9pY2UgbnVtYmVyOiBO
+Uy0xMDQxClZlbmRvcjogTm9ydGhzdGFyIFN1cHBseQpEYXRlOiAyMDI2LTAxLTEyCkN1cnJlbmN5
+OiBVU0QKUHVyY2hhc2Ugb3JkZXI6IFBPLTQwMQpUYXg6IDE4MC4wMApUb3RhbDogMjQ4MC4wMAo=
+
+--===============2821760245660118336==--

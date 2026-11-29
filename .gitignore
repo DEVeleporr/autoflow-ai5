@@ -1,3 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.db*
+.pytest_cache/
+.ruff_cache/
+playwright-report/
+test-results/
+.DS_Store
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -221,3 +235,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local Studio runtime and package outputs
+.local/
+.output/
+*.nupkg
+*.nupkg.sha512

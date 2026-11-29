@@ -1,0 +1,8 @@
+NORTHSTAR SUPPLY  /  COMMERCIAL INVOICE
+Invoice number: NS-1041
+Vendor: Northstar Supply
+Date: 2026-01-12
+Currency: USD
+Purchase order: PO-401
+Tax: 180.00
+Total: 2480.00
