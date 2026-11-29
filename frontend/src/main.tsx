@@ -850,7 +850,11 @@ function App() {
                     ))}
                   </dl>
                   {current.flags.length > 0 && (
-                    <p className="flags">{current.flags.join(" · ")}</p>
+                    <p className="flags">
+                      {current.flags.join(" · ")}
+                      <br />
+                      {current.recommendation}
+                    </p>
                   )}
                   {canReview && (
                     <button

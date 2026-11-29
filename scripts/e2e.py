@@ -37,6 +37,11 @@ def main():
                 "INSERT INTO users VALUES ('operator@example.invalid',:h,'operator')",
                 h=hasher.hash(os.environ["E2E_PASSWORD"]),
             )
+            query(
+                db,
+                "INSERT INTO users VALUES ('reviewer@example.invalid',:h,'approver')",
+                h=hasher.hash(os.environ["E2E_PASSWORD"]),
+            )
         engine.dispose()
         processes = []
         try:

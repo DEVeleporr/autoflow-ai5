@@ -54,6 +54,8 @@ def audit(db, actor, action, subject, note=""):
 
 def migrate():
     with engine.begin() as db:
+        if engine.dialect.name == "sqlite":
+            query(db, "BEGIN IMMEDIATE")
         if engine.dialect.name == "postgresql":
             query(db, "SELECT pg_advisory_xact_lock(9074531)")
         query(db, "CREATE TABLE IF NOT EXISTS migrations (version TEXT PRIMARY KEY)")

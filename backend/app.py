@@ -9,11 +9,13 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from sqlalchemy.exc import IntegrityError
 
+from agents.invoice import recommend
 from agents.operations import report as operations_report
 from backend.db import ROOT, audit, engine, migrate, one, query, rows
 from backend.security import Credentials, Role, authenticate, current, hasher, roles, secret, token
@@ -87,7 +89,12 @@ def register(creds: Credentials):
 
 @app.post("/api/auth/login")
 def login(creds: Credentials):
-    user = authenticate(creds)
+    try:
+        user = authenticate(creds)
+    except HTTPException:
+        with engine.begin() as db:
+            audit(db, "authentication", "Failed sign-in", creds.email)
+        raise
     with engine.begin() as db:
         audit(db, user["email"], "Signed in", user["email"])
     return {"token": token(user["email"])}
@@ -102,6 +109,7 @@ def workspace(user=Depends(current)):
         )
         for inv in invoices:
             inv["flags"] = json.loads(inv["flags"])
+            inv["recommendation"] = recommend(inv["flags"])
         events = rows(db, "SELECT * FROM events ORDER BY at DESC,id DESC LIMIT 300")
         jobs = rows(db, "SELECT * FROM jobs ORDER BY updated DESC LIMIT 500")
         ledger = rows(db, "SELECT * FROM ledger ORDER BY posted DESC LIMIT 500")
@@ -129,9 +137,13 @@ async def intake(request: Request, filename: str = "invoice.txt", user=operator)
         raw.extend(chunk)
         if len(raw) > LIMIT:
             raise HTTPException(413, "File exceeds 2 MiB")
-    try:
+
+    def process():
         with engine.begin() as db:
             return {"id": ingest(db, user["email"], filename, bytes(raw))}
+
+    try:
+        return await run_in_threadpool(process)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
 

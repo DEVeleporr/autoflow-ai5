@@ -109,3 +109,34 @@ def test_duplicate_and_self_approval(client):
     assert review(client, inv, "admin").status_code == 403
     other = upload(client, "copy.txt", d + b"\n").json()["id"]
     assert review(client, other, "approver").status_code == 409
+
+
+def test_concurrent_intake_and_dispatch(client):
+    from concurrent.futures import ThreadPoolExecutor
+
+    from backend.db import engine
+    from backend.service import ingest
+
+    data = (ROOT / "sample-data/northstar.txt").read_bytes()
+
+    def submit(_):
+        with engine.begin() as db:
+            return ingest(db, "operator", "northstar.txt", data)
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        ids = list(pool.map(submit, range(8)))
+        list(pool.map(lambda _: step(), range(4)))
+    assert len(set(ids)) == 1
+    snap = workspace(client)
+    assert len(snap["ledger"]) == 1 and snap["jobs"][0]["attempts"] == 1
+
+
+def test_expired_remote_claim_is_escalated(client):
+    from backend.db import engine, query
+
+    upload(client, "northstar.txt")
+    with engine.begin() as db:
+        query(db, "UPDATE jobs SET state='Running', attempts=1, dispatch_mode='uipath', updated='2000-01-01'")
+    assert not step()
+    snap = workspace(client)
+    assert not snap["ledger"] and snap["jobs"][0]["state"] == "Escalated"

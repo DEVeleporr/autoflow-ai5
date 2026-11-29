@@ -8,6 +8,7 @@ export type Invoice = {
   cents: number;
   tax: number;
   flags: string[];
+  recommendation: string;
   state: string;
   source: string;
   owner: string;

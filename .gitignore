@@ -235,3 +235,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local Studio runtime and package outputs
+.local/
+.output/
+*.nupkg
+*.nupkg.sha512
