@@ -2,6 +2,12 @@
 
 An invoice operations workspace for finance teams. Intake, exception review, job execution, simulated payments and audit history share a transactional database. The default configuration runs entirely on your own machine.
 
+## Invoice walkthrough
+
+The $2,480 invoice posts automatically. The $14,800 invoice waits for an independent reviewer. Both payments are simulated.
+
+![Recorded invoice upload, review and ERP posting](docs/demo/invoice-walkthrough.gif)
+
 ## Start with Docker
 
 Install Docker with the Compose plugin and Python 3.11 or newer. Run from the repository root on macOS, Linux or Windows.
