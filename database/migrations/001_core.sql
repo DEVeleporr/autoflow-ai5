@@ -1,0 +1,13 @@
+CREATE TABLE users (email TEXT PRIMARY KEY, hash TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('viewer','operator','approver','admin')));
+CREATE TABLE vendors (name TEXT PRIMARY KEY);
+CREATE TABLE orders (po TEXT PRIMARY KEY, vendor TEXT NOT NULL REFERENCES vendors(name), cents BIGINT NOT NULL CHECK(cents>0), currency TEXT NOT NULL);
+CREATE TABLE documents (digest TEXT PRIMARY KEY, content BYTEA NOT NULL, filename TEXT NOT NULL);
+CREATE TABLE invoices (id TEXT PRIMARY KEY, digest TEXT UNIQUE NOT NULL REFERENCES documents(digest), number TEXT NOT NULL, vendor TEXT NOT NULL, issued TEXT NOT NULL, currency TEXT NOT NULL, po TEXT NOT NULL, cents BIGINT NOT NULL, tax BIGINT NOT NULL, flags TEXT NOT NULL, state TEXT NOT NULL, source TEXT NOT NULL, owner TEXT NOT NULL, created TEXT NOT NULL);
+CREATE TABLE identities (vendor TEXT NOT NULL, number TEXT NOT NULL, invoice TEXT NOT NULL REFERENCES invoices(id), PRIMARY KEY(vendor,number));
+CREATE TABLE jobs (id TEXT PRIMARY KEY, invoice TEXT UNIQUE NOT NULL REFERENCES invoices(id), state TEXT NOT NULL, attempts INTEGER NOT NULL, updated TEXT NOT NULL, detail TEXT NOT NULL);
+CREATE TABLE ledger (invoice TEXT PRIMARY KEY REFERENCES invoices(id), po TEXT UNIQUE NOT NULL, cents BIGINT NOT NULL, currency TEXT NOT NULL, posted TEXT NOT NULL);
+CREATE TABLE events (id TEXT PRIMARY KEY, at TEXT NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL, subject TEXT NOT NULL, note TEXT NOT NULL);
+CREATE INDEX events_at ON events(at);
+CREATE INDEX jobs_state ON jobs(state,updated);
+CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT NOT NULL);
+INSERT INTO settings VALUES ('workflow','running');

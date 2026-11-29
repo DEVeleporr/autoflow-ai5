@@ -1,0 +1,8 @@
+ATLAS FREIGHT  /  TRANSPORT SERVICES
+Invoice number: AF-6130
+Vendor: Atlas Freight
+Date: 2026-01-14
+Currency: USD
+Purchase order: PO-403
+Tax: 90.00
+Total: 990.00

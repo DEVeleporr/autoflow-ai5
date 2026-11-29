@@ -1,0 +1,8 @@
+FORMA STUDIO  /  DESIGN SERVICES
+Invoice number: FS-2091
+Vendor: Forma Studio
+Date: 2026-01-13
+Currency: USD
+Purchase order: PO-402
+Tax: 800.00
+Total: 14800.00
